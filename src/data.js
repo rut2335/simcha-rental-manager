@@ -31,3 +31,30 @@ export function loadOrders() {
 export function saveOrders(orders) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(orders))
 }
+
+// Assumption: equipment is considered booked only on the event date itself.
+// In reality it may also be blocked the day before (loading) and the day
+// after (collection) - this needs to be confirmed with the client.
+export function getAvailability(orders, date) {
+  if (!date) return null
+
+  const availability = {}
+  INVENTORY.forEach((item) => {
+    availability[item.key] = { total: item.total, booked: 0, available: item.total }
+  })
+
+  orders
+    .filter((order) => order.eventDate === date)
+    .forEach((order) => {
+      INVENTORY.forEach((item) => {
+        const qty = order.items[item.key]
+        if (qty > 0) availability[item.key].booked += qty
+      })
+    })
+
+  INVENTORY.forEach((item) => {
+    availability[item.key].available = availability[item.key].total - availability[item.key].booked
+  })
+
+  return availability
+}

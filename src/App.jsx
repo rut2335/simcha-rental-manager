@@ -23,7 +23,7 @@ function App() {
     <>
       <h1>רישום הזמנה</h1>
       <div className="app-layout">
-        <OrderForm onSave={handleSave} />
+        <OrderForm onSave={handleSave} orders={orders} />
         <OrdersList orders={orders} onDelete={handleDelete} />
       </div>
     </>

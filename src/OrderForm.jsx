@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { INVENTORY } from './data'
+import { INVENTORY, getAvailability } from './data'
 import './OrderForm.css'
 
 function getTodayString() {
@@ -12,7 +12,7 @@ function getTodayString() {
 
 const emptyQuantities = Object.fromEntries(INVENTORY.map((item) => [item.key, '0']))
 
-function OrderForm({ onSave }) {
+function OrderForm({ onSave, orders }) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [address, setAddress] = useState('')
@@ -20,6 +20,18 @@ function OrderForm({ onSave }) {
   const [quantities, setQuantities] = useState(emptyQuantities)
   const [errors, setErrors] = useState({})
   const [success, setSuccess] = useState(false)
+
+  const availability = getAvailability(orders, eventDate)
+
+  const exceeds = {}
+  if (availability) {
+    INVENTORY.forEach((item) => {
+      const qty = Number(quantities[item.key])
+      if (!Number.isNaN(qty) && qty > 0 && qty > availability[item.key].available) {
+        exceeds[item.key] = qty - availability[item.key].available
+      }
+    })
+  }
 
   function handleQuantityChange(key, value) {
     setQuantities((prev) => ({ ...prev, [key]: value }))
@@ -67,6 +79,16 @@ function OrderForm({ onSave }) {
 
     if (Object.keys(quantityErrors).length > 0) newErrors.quantities = quantityErrors
     if (!hasPositiveItem) newErrors.items = 'יש לבחור כמות עבור פריט אחד לפחות'
+
+    if (availability) {
+      const hasAvailabilityIssue = INVENTORY.some((item) => {
+        const qty = parsedItems[item.key]
+        return qty > 0 && qty > availability[item.key].available
+      })
+      if (hasAvailabilityIssue) {
+        newErrors.availability = 'אין מספיק מלאי לתאריך זה. יש לעדכן את הכמויות.'
+      }
+    }
 
     return { newErrors, trimmedName, trimmedPhone, trimmedAddress, parsedItems }
   }
@@ -135,7 +157,7 @@ function OrderForm({ onSave }) {
         <label>פריטים</label>
         <div className="items-grid">
           {INVENTORY.map((item) => (
-            <div className="item-field" key={item.key}>
+            <div className={`item-field ${exceeds[item.key] ? 'exceeds' : ''}`} key={item.key}>
               <label htmlFor={`item-${item.key}`}>{item.label}</label>
               <input
                 id={`item-${item.key}`}
@@ -145,14 +167,26 @@ function OrderForm({ onSave }) {
                 value={quantities[item.key]}
                 onChange={(e) => handleQuantityChange(item.key, e.target.value)}
               />
+              {availability && (
+                <p className={exceeds[item.key] ? 'availability-text error-text' : 'availability-text'}>
+                  פנוי: {availability[item.key].available} מתוך {availability[item.key].total}
+                </p>
+              )}
               {errors.quantities?.[item.key] && (
                 <p className="error-text">{errors.quantities[item.key]}</p>
+              )}
+              {exceeds[item.key] > 0 && (
+                <p className="error-text">
+                  חסרים {exceeds[item.key]} {item.label} בתאריך זה
+                </p>
               )}
             </div>
           ))}
         </div>
         {errors.items && <p className="error-text">{errors.items}</p>}
       </div>
+
+      {errors.availability && <p className="error-text">{errors.availability}</p>}
 
       <button type="submit">שמירת הזמנה</button>
 

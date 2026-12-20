@@ -42,6 +42,21 @@
   gap: 4px;
 }
 
+.availability-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.item-field.exceeds label,
+.item-field.exceeds input {
+  color: #c0392b;
+}
+
+.item-field.exceeds input {
+  border-color: #c0392b;
+}
+
 .error-text {
   color: #c0392b;
   margin: 0;
