@@ -1,16 +1,36 @@
-# React + Vite
+---
+title: ניהול הזמנות - רבקה השכרת ציוד לשמחות
+dir: rtl
+lang: he
+---
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# ניהול הזמנות - רבקה השכרת ציוד לשמחות
 
-Currently, two official plugins are available:
+מסך לרבקה לרישום הזמנות ציוד המתקבלות בטלפון.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+קישור לגרסה חיה: [LINK]
 
-## React Compiler
+## מה זה עושה
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- טופס הזמנה עם ולידציה (שם, טלפון, כתובת, תאריך אירוע וכמויות פריטים).
+- רשימת הזמנות מקובצת לפי תאריך האירוע.
+- בדיקת זמינות מלאי בזמן אמת לכל תאריך, החוסמת הזמנת יתר.
 
-## Expanding the Oxlint configuration
+## למה בדיקת הזמינות חשובה
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+הבדיקה מונעת הבטחת אותו ציוד לשתי שמחות באותו תאריך - זו הייתה הבעיה המרכזית של רבקה.
+
+## הנחת עבודה
+
+הציוד נחשב "תפוס" רק בתאריך האירוע עצמו. בפועל ייתכן שהוא תפוס גם יום לפני (העמסה) ויום אחרי (איסוף) - יש לאמת זאת מול רבקה.
+
+## הרצה מקומית
+
+```
+npm install
+npm run dev
+```
+
+## טכנולוגיה
+
+React + Vite. הנתונים נשמרים בדפדפן (localStorage), ללא שרת.
