@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import OrderForm from './OrderForm'
+import OrdersList from './OrdersList'
 import { loadOrders, saveOrders } from './data'
+import './App.css'
 
 function App() {
-  const [orders, setOrders] = useState(loadOrders())
+  const [orders, setOrders] = useState(loadOrders)
 
   useEffect(() => {
     saveOrders(orders)
@@ -13,11 +15,17 @@ function App() {
     setOrders((prev) => [...prev, order])
   }
 
+  function handleDelete(id) {
+    setOrders((prev) => prev.filter((order) => order.id !== id))
+  }
+
   return (
     <>
       <h1>רישום הזמנה</h1>
-      <OrderForm onSave={handleSave} />
-      <p>מספר הזמנות: {orders.length}</p>
+      <div className="app-layout">
+        <OrderForm onSave={handleSave} />
+        <OrdersList orders={orders} onDelete={handleDelete} />
+      </div>
     </>
   )
 }

@@ -1,0 +1,20 @@
+.app-layout {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  align-items: flex-start;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.app-layout > .order-form,
+.app-layout > .orders-list {
+  flex: 1;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .app-layout {
+    flex-direction: column;
+  }
+}
