@@ -33,8 +33,56 @@ function OrderForm({ onSave, orders }) {
     })
   }
 
+  function clearError(key) {
+    setErrors((prev) => {
+      if (!(key in prev)) return prev
+      const next = { ...prev }
+      delete next[key]
+      return next
+    })
+  }
+
+  function handleNameChange(value) {
+    setName(value)
+    setSuccess(false)
+    clearError('name')
+  }
+
+  function handlePhoneChange(value) {
+    setPhone(value)
+    setSuccess(false)
+    clearError('phone')
+  }
+
+  function handleAddressChange(value) {
+    setAddress(value)
+    setSuccess(false)
+    clearError('address')
+  }
+
+  function handleEventDateChange(value) {
+    setEventDate(value)
+    setSuccess(false)
+    clearError('eventDate')
+    clearError('availability')
+    clearError('items')
+  }
+
   function handleQuantityChange(key, value) {
     setQuantities((prev) => ({ ...prev, [key]: value }))
+    setSuccess(false)
+    setErrors((prev) => {
+      if (!('quantities' in prev) && !('availability' in prev) && !('items' in prev)) return prev
+      const next = { ...prev }
+      if (next.quantities && key in next.quantities) {
+        const nextQuantities = { ...next.quantities }
+        delete nextQuantities[key]
+        next.quantities = nextQuantities
+      }
+      delete next.availability
+      delete next.items
+      return next
+    })
   }
 
   function validate() {
@@ -126,19 +174,19 @@ function OrderForm({ onSave, orders }) {
     <form className="order-form" onSubmit={handleSubmit} noValidate>
       <div className="form-field">
         <label htmlFor="name">שם</label>
-        <input id="name" type="text" value={name} onChange={(e) => setName(e.target.value)} />
+        <input id="name" type="text" value={name} onChange={(e) => handleNameChange(e.target.value)} />
         {errors.name && <p className="error-text">{errors.name}</p>}
       </div>
 
       <div className="form-field">
         <label htmlFor="phone">טלפון</label>
-        <input id="phone" type="text" value={phone} onChange={(e) => setPhone(e.target.value)} />
+        <input id="phone" type="text" value={phone} onChange={(e) => handlePhoneChange(e.target.value)} />
         {errors.phone && <p className="error-text">{errors.phone}</p>}
       </div>
 
       <div className="form-field">
         <label htmlFor="address">כתובת</label>
-        <input id="address" type="text" value={address} onChange={(e) => setAddress(e.target.value)} />
+        <input id="address" type="text" value={address} onChange={(e) => handleAddressChange(e.target.value)} />
         {errors.address && <p className="error-text">{errors.address}</p>}
       </div>
 
@@ -148,7 +196,7 @@ function OrderForm({ onSave, orders }) {
           id="eventDate"
           type="date"
           value={eventDate}
-          onChange={(e) => setEventDate(e.target.value)}
+          onChange={(e) => handleEventDateChange(e.target.value)}
         />
         {errors.eventDate && <p className="error-text">{errors.eventDate}</p>}
       </div>

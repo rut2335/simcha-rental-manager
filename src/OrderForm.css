@@ -30,6 +30,13 @@
   text-align: right;
 }
 
+.form-field input[type='number'],
+.form-field input[type='date'],
+#phone {
+  direction: ltr;
+  text-align: right;
+}
+
 .items-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
